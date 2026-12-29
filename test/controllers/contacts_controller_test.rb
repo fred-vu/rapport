@@ -66,6 +66,21 @@ class ContactsControllerTest < ActionDispatch::IntegrationTest
     assert created.reload.active?
   end
 
+  test "the Details email link offers a line break after @ without changing the address" do
+    contact = contacts(:jordan)
+    email = "maximiliana.featherstonehaugh@northstar.example"
+    contact.update!(email: email)
+
+    get contact_path(contact)
+
+    assert_select "section[aria-labelledby='contact-details-heading'] a[href='mailto:#{email}']", text: email do |links|
+      break_point = links.first.at_css("wbr")
+      assert break_point
+      assert_equal "maximiliana.featherstonehaugh@", break_point.previous_sibling.text
+      assert_equal "northstar.example", break_point.next_sibling.text
+    end
+  end
+
   test "blank notes are one quiet line; written notes lead the workspace; custom field groups fold" do
     contact = contacts(:jordan)
     get contact_path(contact)
