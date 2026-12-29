@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Outbound webhooks and connected apps never call a link-local or cloud metadata
+address, even with `RAPPORT_ALLOW_LOCAL_WEBHOOKS=1` or **Allow private
+addresses** on; those are for loopback, private and Tailscale addresses. More
+IPv6 ranges that lead to an IPv4 address are refused as well.
+
 ## 0.3.1 (2026-12-24)
 
 Inbound webhooks and repeat leads (#144): with **Also create a deal for each
