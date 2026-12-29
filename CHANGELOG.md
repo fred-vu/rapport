@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+A restore signs everyone out: sessions in the backup are not brought back, and
+a browser that was signed in before the restore has to sign in again.
+
 ## 0.3.1 (2026-12-24)
 
 Inbound webhooks and repeat leads (#144): with **Also create a deal for each
