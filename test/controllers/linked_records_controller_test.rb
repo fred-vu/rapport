@@ -339,6 +339,20 @@ class LinkedRecordsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Cairn is no longer connected.", flash[:alert]
     assert waiting.reload.pending?
 
+    # A different install of the same app cannot replace the original pairing.
+    other = create_cairn_connection!
+    other.update!(peer_instance_id: "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K")
+    patch approve_deal_link_path(@deal, waiting)
+    assert_equal "Cairn is no longer connected.", flash[:alert]
+
+    create_cairn_connection!
+    patch approve_deal_link_path(@deal, waiting)
+    assert_redirected_to deal_path(@deal)
+    assert_equal "This request came from an earlier connection to Cairn. Unlink it and link the record again.", flash[:alert]
+    assert waiting.reload.pending?
+    assert_equal connection.id, waiting.link_connection_id
+    assert_empty transport.requests
+
     delete deal_link_path(@deal, waiting)
     assert_equal "Unlinked The pending one.", flash[:notice]
   end

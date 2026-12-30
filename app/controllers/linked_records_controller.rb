@@ -22,7 +22,7 @@ class LinkedRecordsController < ApplicationController
   def approve
     link = LinkedRecord.for_subject(@subject).pending.find(params[:id])
     if (connection = link.link_connection).revoked?
-      return redirect_to @subject, alert: "#{connection.peer_name} is no longer connected.", status: :see_other
+      return redirect_to @subject, alert: revoked_connection_alert(connection), status: :see_other
     end
 
     Rapport::Link::Links.approve!(link, by: current_user)
@@ -38,6 +38,14 @@ class LinkedRecordsController < ApplicationController
   end
 
   private
+    def revoked_connection_alert(connection)
+      if LinkConnection.active.exists?(peer_instance_id: connection.peer_instance_id)
+        "This request came from an earlier connection to #{connection.peer_name}. Unlink it and link the record again."
+      else
+        "#{connection.peer_name} is no longer connected."
+      end
+    end
+
     def set_subject
       @subject = params[:deal_id] ? Deal.find(params[:deal_id]) : Company.find(params[:company_id])
     end
