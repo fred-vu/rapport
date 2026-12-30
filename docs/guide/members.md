@@ -45,9 +45,13 @@ kept in that browser.
 
 There is no "forgot password" email. An owner resets someone else's password on
 the **Users** page: **Reset password**, type the new one twice, **Save
-password**. It signs them out everywhere; their API tokens keep working. From
-the command line, `bin/rapport user passwd <email>` does the same, for any
-account.
+password**. It signs them out everywhere; their API tokens and private calendar
+link keep working. From the command line, `bin/rapport user passwd <email>`
+does the same, for any account.
+
+To replace your own calendar link, open **Calendar feed (.ics)** at the bottom
+of the Tasks page and press **Rotate link**. The old link stops working at
+once. Subscribe again with the new link.
 
 ## Deactivating
 
